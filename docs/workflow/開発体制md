@@ -13,6 +13,28 @@
 
 以上のルールを自動化する予定でしたが、うまく動かなかったため、当分の間は手動で上記の手順を行ってください。
 
+
+補足
+PRやpussをエージェントに任せた時、フォークもとのリポジトリに対して行われる場合があるので、その場合はリモートを以下の手順で切り替えてください
+```
+git remote set-url --push upstream DISABLED
+```
+git remote -vを実行した時以下のような結果になっていれば問題ありません
+```
+origin	https://github.com/fujii-abist/splaTV.git (fetch)
+origin	https://github.com/fujii-abist/splaTV.git (push)
+upstream	https://github.com/antimatter15/splaTV.git (fetch)
+upstream	DISABLED (push)
+```
+
+
+いくつか便利なコマンドがあるので、以下に紹介します。
+/fleet: 並列で複数のタスクを実行するためのコマンドです。複数のタスクを同時に処理したい場合に使用します。
+/delegate: タスクをエージェントに委任するためのコマンドです。PRの作成まで行ってくれます。
+/model: 使用するモデルを切り替えるためのコマンドです。タスクに応じて最適なモデルを選択してください。
+
+
+
 以下うまく動かなかったので無視してください
 ```# 開発体制
 
