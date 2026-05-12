@@ -1,4 +1,20 @@
-# 開発体制
+今回のチーム方針はエージェントを前提に置いた開発体制についてノウハウをまとめることにあります。
+基本的にエージェントを使用して開発を進めていただきたいです。
+
+ノウハウをまとめるにあたって、当分の間は以下のルールを適用します。
+- エージェントを使用して開発する場合は、github cliを使用してください
+- cliを起動し実装を行う場合は以下の手順に沿って実装を進めてください
+1. まずは、github cliを起動してください
+2. /plan コマンドを使用して、実装の計画を立ててください
+3. 計画に問題がなければplanモードを離脱し、/delegate コマンドを使用して実装を行ってください自動的にPRが作成されます
+4. PRが作成されたら、内容を確認し、問題がなければマージしてください
+5. セッション終了時には/share file .session-log.md コマンドを使用して、セッションログを保存してください
+6. PRにセッションログを添付し、実装の経緯やポイントを記録してください
+
+以上のルールを自動化する予定でしたが、うまく動かなかったため、当分の間は手動で上記の手順を行ってください。
+
+以下うまく動かなかったので無視してください
+```# 開発体制
 
 > 最終更新: 2026-05-11
 
@@ -24,8 +40,8 @@
 - 開発の起点は GitHub Issue とする
 - Main Issue はナレッジハブ、Sub Issue はエージェント実行単位として分離する
 - Copilot coding agent は Sub Issue のみにアサインする
-- 起票は Issue Forms、Prompts、Custom Agent を使って標準化する
 - 運用ルールと判断基準はドキュメントに残し、暗黙知を継続的に減らす
+- 起票は Issue Forms、Prompts、Custom Agent を使って標準化する
 - このリポジトリでは build/test よりもドキュメント整合性を優先する
 
 ## 適用範囲
@@ -106,7 +122,6 @@ Copilot coding agent は Sub Issue に対してのみ実行する。人間は Ma
 | Skills | [issue-main-hub](../.github/skills/issue-main-hub/SKILL.md), [issue-sub-task](../.github/skills/issue-sub-task/SKILL.md), [issue-rule-audit](../.github/skills/issue-rule-audit/SKILL.md) | 起票・分割・監査の観点を補助する |
 | Custom Agent | [create-ticket.agent.md](../.github/agents/create-ticket.agent.md) | 調査資料や要点入力から起票ドラフトを返す |
 | Prompts | [.github/prompts](../.github/prompts) | 新機能、不具合、改善、要件、テスト、文書更新、分割提案のショートカット |
-| 運用記録 | [ミーティング/議事録](../ミーティング/議事録) | 方針変更の理由、運用知見、次アクションを残す |
 
 ## リポジトリごとの役割分担
 
@@ -144,3 +159,4 @@ Golden File や運用実績をもとに、質問フローと出力粒度を継�
 - AI フレンドリーな設計パターンの具体化
 
 これらは必要に応じて別文書で調査または方針化する。
+```
