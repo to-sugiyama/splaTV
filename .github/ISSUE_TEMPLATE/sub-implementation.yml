@@ -1,0 +1,74 @@
+name: Sub Issue - 実装
+description: Main Issue 配下の実装タスクを作成します。Main Issue を先に作成済みのときだけ使ってください。
+title: "[実装] "
+labels:
+  - autogen
+  - implementation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このフォームは Main Issue 配下の実装タスク専用です。コード変更の目的が 1 つに絞れない場合は、先に Sub Issue を分割してください。
+  - type: textarea
+    id: agent-instructions
+    attributes:
+      label: ⛳ エージェントへの指示（この欄のみ参照してください）
+      description: この欄が Issue 本文の先頭になります。目的、対象ファイル、手順、受け入れ基準を埋めてください。
+      value: |
+        ### 目的
+        - 
+
+        ### 対象ファイル
+        - src/
+
+        ### 実装手順
+        1. 
+        2. 
+
+        ### 受け入れ基準
+        - [ ] 
+    validations:
+      required: true
+  - type: input
+    id: parent-main-issue
+    attributes:
+      label: 親 Main Issue 番号
+      description: 紐づく Main Issue 番号を入力してください。
+      placeholder: "#12"
+    validations:
+      required: true
+  - type: textarea
+    id: impact-area
+    attributes:
+      label: 影響範囲
+      description: 変更対象のファイル、モジュール、API などを書いてください。
+      placeholder: |
+        - 対象ファイル:
+        - 影響モジュール:
+        - API / データ変更:
+    validations:
+      required: true
+  - type: input
+    id: branch-name
+    attributes:
+      label: 推奨ブランチ名
+      description: ルールは feature/#{issue番号}-{kebab-case-title} です。
+      placeholder: feature/#34-login-api
+  - type: textarea
+    id: reference-info
+    attributes:
+      label: 参考情報（エージェントは参照不要）
+      description: 親 Issue、関連ドキュメント、設計経緯を書いてください。
+      value: |
+        - 親Issue: #
+        - チャットログ・設計経緯は親 Issue のコメント欄を参照
+        - PR 本文には Closes #<sub issue番号> を記載する
+  - type: checkboxes
+    id: implementation-checks
+    attributes:
+      label: 運用確認
+      options:
+        - label: この Issue は 1 Issue 1タスクを守り、単一の実装目的だけを扱います
+          required: true
+        - label: タイトルは [実装] プレフィックスで始めます
+          required: true

@@ -1,0 +1,84 @@
+name: Main Issue
+description: 機能や改修テーマのナレッジハブを作成します。Sub Issue を切る前に使ってください。
+title: "[機能名] "
+labels:
+  - knowledge-base
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Main Issue はナレッジハブです。背景、設計判断、採用したプロンプト、関連ドキュメント、Sub Issue 一覧をまとめ、Copilot はアサインしません。
+
+        使い分け:
+        - 機能テーマ全体の起点を作るならこのフォーム
+        - 実装やテストの単一タスクを作るなら Sub Issue フォーム
+  - type: input
+    id: feature-name
+    attributes:
+      label: 機能名
+      description: タイトルの先頭に置く機能名です。
+      placeholder: ユーザー認証
+    validations:
+      required: true
+  - type: textarea
+    id: background-purpose
+    attributes:
+      label: 背景・目的
+      description: なぜこのテーマを進めるのか、どの状態を目指すのかを書いてください。
+      placeholder: |
+        - 背景:
+        - 目的:
+    validations:
+      required: true
+  - type: textarea
+    id: design-policy
+    attributes:
+      label: 採用した設計方針
+      description: 採用する設計判断と理由を書いてください。
+      placeholder: |
+        - 設計方針:
+        - 判断理由:
+    validations:
+      required: true
+  - type: textarea
+    id: adopted-prompt
+    attributes:
+      label: 採用したプロンプト
+      description: そのまま再利用したいプロンプトや、最終的に採用した指示文を書いてください。
+      placeholder: |
+        - 採用プロンプト:
+  - type: textarea
+    id: related-docs
+    attributes:
+      label: 関連ドキュメント
+      description: 参照すべき方針、調査資料、設計資料へのリンクを書いてください。
+      placeholder: |
+        - 方針/issue運用ルール.md
+        - 調査・参考資料/...
+    validations:
+      required: true
+  - type: textarea
+    id: planned-sub-issues
+    attributes:
+      label: 想定 Sub Issue 一覧
+      description: 後続で切る予定の Sub Issue を列挙してください。
+      value: |
+        - [ ] [要件定義] 
+        - [ ] [実装] 
+        - [ ] [テスト] 
+        - [ ] [ドキュメント] 
+    validations:
+      required: true
+  - type: checkboxes
+    id: main-issue-checks
+    attributes:
+      label: 運用確認
+      description: Main Issue の運用ルールを確認してください。
+      options:
+        - label: この Issue はナレッジハブとして扱い、Copilot をアサインしません
+          required: true
+        - label: Copilot Chat のやり取りは Main Issue のコメント欄に追記します
+          required: true
+        - label: すべての Sub Issue 完了後に人間が Main Issue をクローズします
+          required: true
+        - label: 複数 Sprint にまたがる場合のみ epic ラベルを追加します

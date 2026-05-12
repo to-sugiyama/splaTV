@@ -1,0 +1,66 @@
+name: Sub Issue - 要件定義
+description: Main Issue 配下の要件定義タスクを作成します。Main Issue を先に作成済みのときだけ使ってください。
+title: "[要件定義] "
+labels:
+  - autogen
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このフォームは Main Issue 配下の単一タスク専用です。1 Issue 1タスクを守り、親 Main Issue を先に作成してください。
+  - type: textarea
+    id: agent-instructions
+    attributes:
+      label: ⛳ エージェントへの指示（この欄のみ参照してください）
+      description: この欄が Issue 本文の先頭になります。目的、対象成果物、手順、受け入れ基準を埋めてください。
+      value: |
+        ### 目的
+        - 
+
+        ### 対象成果物
+        - docs/requirements.md
+
+        ### 作業手順
+        1. 
+        2. 
+
+        ### 受け入れ基準
+        - [ ] 
+    validations:
+      required: true
+  - type: input
+    id: parent-main-issue
+    attributes:
+      label: 親 Main Issue 番号
+      description: 紐づく Main Issue 番号を入力してください。
+      placeholder: "#12"
+    validations:
+      required: true
+  - type: textarea
+    id: specification-scope
+    attributes:
+      label: 仕様化する対象とスコープ
+      description: どの機能やユースケースを仕様化するのかを書いてください。
+      placeholder: |
+        - 対象機能:
+        - In scope:
+        - Out of scope:
+    validations:
+      required: true
+  - type: textarea
+    id: reference-info
+    attributes:
+      label: 参考情報（エージェントは参照不要）
+      description: 親 Issue、関連ドキュメント、チャットログへの導線を書いてください。
+      value: |
+        - 親Issue: #
+        - チャットログ・設計経緯は親 Issue のコメント欄を参照
+  - type: checkboxes
+    id: requirement-checks
+    attributes:
+      label: 運用確認
+      options:
+        - label: この Issue は要件定義だけを扱い、実装やテストを混在させません
+          required: true
+        - label: タイトルは [要件定義] プレフィックスで始めます
+          required: true
