@@ -387,7 +387,7 @@ async function main() {
   try {
     viewMatrix = JSON.parse(decodeURIComponent(location.hash.slice(1)));
     carousel = false;
-  } catch (err) {}
+  } catch (err) { }
 
   const rowLength = 3 * 4 + 3 * 4 + 4 + 4;
   let splatData = new Uint8Array([]);
@@ -950,7 +950,7 @@ async function main() {
     try {
       viewMatrix = JSON.parse(decodeURIComponent(location.hash.slice(1)));
       carousel = false;
-    } catch (err) {}
+    } catch (err) { }
   });
 
   const preventDefault = (e) => {
@@ -1009,10 +1009,15 @@ async function main() {
   await readChunks(req.body.getReader(), [{ size: 8, type: "magic" }], chunkHandler);
 }
 
-main().catch((err) => {
-  document.getElementById("spinner").style.display = "none";
-  document.getElementById("message").innerText = err.toString();
-});
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  main().catch((err) => {
+    const spinner = document.getElementById("spinner");
+    if (spinner) spinner.style.display = "none";
+
+    const message = document.getElementById("message");
+    if (message) message.innerText = err.toString();
+  });
+}
 
 function attachShaders(gl, vertexShaderSource, fragmentShaderSource) {
   const vertexShader = gl.createShader(gl.VERTEX_SHADER);
@@ -1059,7 +1064,7 @@ async function readChunks(reader, chunks, handleChunk) {
   if (chunk) handleChunk(chunk, buffer.buffer, 0, chunks);
 }
 
-function getProjectionMatrix(fx, fy, width, height) {
+export function getProjectionMatrix(fx, fy, width, height) {
   const znear = 0.2;
   const zfar = 200;
   return [
@@ -1070,7 +1075,7 @@ function getProjectionMatrix(fx, fy, width, height) {
   ].flat();
 }
 
-function getViewMatrix(camera) {
+export function getViewMatrix(camera) {
   const R = camera.rotation.flat();
   const t = camera.position;
   const camToWorld = [
@@ -1082,7 +1087,7 @@ function getViewMatrix(camera) {
   return camToWorld;
 }
 
-function multiply4(a, b) {
+export function multiply4(a, b) {
   return [
     b[0] * a[0] + b[1] * a[4] + b[2] * a[8] + b[3] * a[12],
     b[0] * a[1] + b[1] * a[5] + b[2] * a[9] + b[3] * a[13],
@@ -1103,7 +1108,7 @@ function multiply4(a, b) {
   ];
 }
 
-function invert4(a) {
+export function invert4(a) {
   let b00 = a[0] * a[5] - a[1] * a[4];
   let b01 = a[0] * a[6] - a[2] * a[4];
   let b02 = a[0] * a[7] - a[3] * a[4];
@@ -1138,7 +1143,7 @@ function invert4(a) {
   ];
 }
 
-function rotate4(a, rad, x, y, z) {
+export function rotate4(a, rad, x, y, z) {
   let len = Math.hypot(x, y, z);
   x /= len;
   y /= len;
@@ -1172,7 +1177,7 @@ function rotate4(a, rad, x, y, z) {
   ];
 }
 
-function translate4(a, x, y, z) {
+export function translate4(a, x, y, z) {
   return [
     ...a.slice(0, 12),
     a[0] * x + a[4] * y + a[8] * z + a[12],
@@ -1181,3 +1186,4 @@ function translate4(a, x, y, z) {
     a[3] * x + a[7] * y + a[11] * z + a[15],
   ];
 }
+
